@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoilSense Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>🌱 SoilSense Agent</h1>
+        <p>Smart Soil Analysis & Fertilizer Recommendation System</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Enter Your Soil Information</h2>
+        <p class="subtitle">Provide your farm details for soil analysis.</p>
+
+        <form action="/analyze" method="POST">
+
+            <label>Soil pH</label>
+            <input type="number" name="ph" step="0.1" min="0" max="14" placeholder="Example: 7.5" required>
+
+            <label>Soil Moisture (%)</label>
+            <input type="number" name="moisture" min="0" max="100" placeholder="Example: 30" required>
+
+            <label>Nitrogen (N)</label>
+            <select name="nitrogen" required>
+                <option value="">Select Level</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label>Phosphorus (P)</label>
+            <select name="phosphorus" required>
+                <option value="">Select Level</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label>Potassium (K)</label>
+            <select name="potassium" required>
+                <option value="">Select Level</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label>Soil Type</label>
+            <select name="soil_type" required>
+                <option value="">Select Soil Type</option>
+                <option value="Sandy">Sandy</option>
+                <option value="Clay">Clay</option>
+                <option value="Loamy">Loamy</option>
+            </select>
+
+            <label>Crop Name</label>
+            <select name="crop" required>
+                <option value="">Select Crop</option>
+                <option value="Wheat">Wheat</option>
+                <option value="Rice">Rice</option>
+                <option value="Mustard">Mustard</option>
+                <option value="Barley">Barley</option>
+            </select>
+
+            <label>Land Area (Acres)</label>
+            <input type="number" name="area" step="0.1" min="0.1" placeholder="Example: 2" required>
+
+            <button type="submit">🔍 Analyze My Soil</button>
+
+        </form>
+    </main>
+
+    <footer>
+        SoilSense Agent | Smart Agriculture Project
+    </footer>
+
+</body>
+</html>
