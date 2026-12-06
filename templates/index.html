@@ -1,84 +1,181 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SoilSense Agent</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow hero-eyebrow">SMART AGRICULTURE • SOIL INTELLIGENCE</span>
+        <h1>Understand your soil.<br><span>Grow a better future.</span></h1>
+        <p>Analyze soil conditions, explore nutrient insights, and get practical crop guidance with SoilSense AI.</p>
+        <a href="#soil-form" class="primary-button">Start Soil Analysis <span>→</span></a>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-circle">🌱</div>
+        <div class="floating-label label-one">NPK Insights</div>
+        <div class="floating-label label-two">Soil Health</div>
+    </div>
+</section>
 
-    <header>
-        <h1>🌱 SoilSense Agent</h1>
-        <p>Smart Soil Analysis & Fertilizer Recommendation System</p>
-    </header>
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <span>Total Analyses</span>
+        <h2>{{ stats.total }}</h2>
+        <small>Saved soil records</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🧪</div>
+        <span>Average pH</span>
+        <h2>{{ stats.average }}</h2>
+        <small>Across your records</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🌾</div>
+        <span>Total Land</span>
+        <h2>{{ stats.land }} <small>Acres</small></h2>
+        <small>Recorded land area</small>
+    </div>
+</section>
 
-    <main class="container">
+<section class="section-heading" id="soil-form">
+    <div>
+        <span class="eyebrow">MANUAL DATA ENTRY</span>
+        <h2>Analyze Your Soil</h2>
+        <p>Enter your soil information to generate an analysis.</p>
+    </div>
+    <span class="sensor-tag">● Sensor-Free Analysis</span>
+</section>
 
-        <h2>Enter Your Soil Information</h2>
-        <p class="subtitle">Provide your farm details for soil analysis.</p>
+<section class="panel form-panel">
+    <form action="/analyze" method="POST">
+        <div class="form-section-title">
+            <span>01</span>
+            <div>
+                <h3>Soil Measurements</h3>
+                <p>Enter the available soil values.</p>
+            </div>
+        </div>
 
-        <form action="/analyze" method="POST">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="ph">Soil pH</label>
+                <input id="ph" type="number" name="ph" min="0" max="14" step="0.1" placeholder="e.g. 6.5" required>
+                <small>Valid range: 0–14</small>
+            </div>
 
-            <label>Soil pH</label>
-            <input type="number" name="ph" step="0.1" min="0" max="14" placeholder="Example: 7.5" required>
+            <div class="form-group">
+                <label for="moisture">Moisture (%)</label>
+                <input id="moisture" type="number" name="moisture" min="0" max="100" step="0.1" placeholder="e.g. 45" required>
+                <small>Enter percentage from 0 to 100</small>
+            </div>
 
-            <label>Soil Moisture (%)</label>
-            <input type="number" name="moisture" min="0" max="100" placeholder="Example: 30" required>
+            <div class="form-group">
+                <label for="nitrogen">Nitrogen (N)</label>
+                <input id="nitrogen" type="number" name="nitrogen" min="0" step="0.1" placeholder="e.g. 40" required>
+                <small>Enter your available test value</small>
+            </div>
 
-            <label>Nitrogen (N)</label>
-            <select name="nitrogen" required>
-                <option value="">Select Level</option>
-                <option value="Low">Low</option>
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
-            </select>
+            <div class="form-group">
+                <label for="phosphorus">Phosphorus (P)</label>
+                <input id="phosphorus" type="number" name="phosphorus" min="0" step="0.1" placeholder="e.g. 20" required>
+                <small>Enter your available test value</small>
+            </div>
 
-            <label>Phosphorus (P)</label>
-            <select name="phosphorus" required>
-                <option value="">Select Level</option>
-                <option value="Low">Low</option>
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
-            </select>
+            <div class="form-group">
+                <label for="potassium">Potassium (K)</label>
+                <input id="potassium" type="number" name="potassium" min="0" step="0.1" placeholder="e.g. 45" required>
+                <small>Enter your available test value</small>
+            </div>
 
-            <label>Potassium (K)</label>
-            <select name="potassium" required>
-                <option value="">Select Level</option>
-                <option value="Low">Low</option>
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
-            </select>
+            <div class="form-group">
+                <label for="soil_type">Soil Type</label>
+                <select id="soil_type" name="soil_type" required>
+                    <option value="Loamy">Loamy</option>
+                    <option value="Clay">Clay</option>
+                    <option value="Sand">Sandy</option>
+                    <option value="Silty">Silty</option>
+                </select>
+                <small>Select your soil category</small>
+            </div>
+        </div>
 
-            <label>Soil Type</label>
-            <select name="soil_type" required>
-                <option value="">Select Soil Type</option>
-                <option value="Sandy">Sandy</option>
-                <option value="Clay">Clay</option>
-                <option value="Loamy">Loamy</option>
-            </select>
+        <div class="form-section-title second-form-title">
+            <span>02</span>
+            <div>
+                <h3>Crop & Land Information</h3>
+                <p>Tell us what you are currently growing.</p>
+            </div>
+        </div>
 
-            <label>Crop Name</label>
-            <select name="crop" required>
-                <option value="">Select Crop</option>
-                <option value="Wheat">Wheat</option>
-                <option value="Rice">Rice</option>
-                <option value="Mustard">Mustard</option>
-                <option value="Barley">Barley</option>
-            </select>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="crop">Current Crop</label>
+                <select id="crop" name="crop" required>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Rice">Rice</option>
+                    <option value="Cotton">Cotton</option>
+                    <option value="Maize">Maize</option>
+                    <option value="Sugarcane">Sugarcane</option>
+                    <option value="Potato">Potato</option>
+                </select>
+            </div>
 
-            <label>Land Area (Acres)</label>
-            <input type="number" name="area" step="0.1" min="0.1" placeholder="Example: 2" required>
+            <div class="form-group">
+                <label for="area">Land Area (Acres)</label>
+                <input id="area" type="number" name="area" min="0" step="0.1" placeholder="e.g. 5" required>
+            </div>
+        </div>
 
-            <button type="submit">🔍 Analyze My Soil</button>
+        <div class="form-submit">
+            <div>
+                <strong>Ready to analyze?</strong>
+                <p>Your report will be generated after submission.</p>
+            </div>
+            <button type="submit" class="primary-button submit-button">Analyze My Soil <span>→</span></button>
+        </div>
+    </form>
+</section>
 
-        </form>
-    </main>
+<section class="section-heading recent-heading">
+    <div>
+        <span class="eyebrow">YOUR ACTIVITY</span>
+        <h2>Recent Analyses</h2>
+        <p>Your latest saved soil reports.</p>
+    </div>
+    <a href="/history" class="text-link">View all history →</a>
+</section>
 
-    <footer>
-        SoilSense Agent | Smart Agriculture Project
-    </footer>
+<section class="panel table-panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Crop</th>
+                    <th>pH</th>
+                    <th>Soil Type</th>
+                    <th>Status</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in stats.recent %}
+                <tr>
+                    <td>{{ item.date }}</td>
+                    <td>{{ item.crop }}</td>
+                    <td>{{ item.ph }}</td>
+                    <td>{{ item.soil_type }}</td>
+                    <td><span class="status-pill">{{ item.soil_status }}</span></td>
+                    <td><a class="text-link" href="/download-report/{{ item.id }}">PDF</a></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-state">No analyses yet. Submit your first soil analysis above.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
 
-</body>
-</html>
+<footer class="site-footer">
+    <strong>SoilSense AI</strong>
+    <span>Sensor-Free Soil Analysis • Smarter Farming Decisions</span>
+</footer>

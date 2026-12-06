@@ -1,0 +1,204 @@
+
+<section class="page-heading">
+    <span class="eyebrow">SOIL REPORT #{{ result.id }}</span>
+    <h1>Your Soil Analysis</h1>
+    <p>Analysis completed on {{ result.date }}</p>
+</section>
+
+<!-- AGRICULTURAL FARM IMAGE -->
+
+<img
+    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85"
+    alt="Green agricultural farmland"
+    class="result-image"
+>
+
+<!-- OVERALL SOIL CONDITION -->
+
+<section class="result-summary">
+    <div>
+        <span class="summary-label">OVERALL SOIL CONDITION</span>
+        <h2>{{ result.overall_status }}</h2>
+        <p>Your soil report is ready. Review the observations and recommendations below.</p>
+    </div>
+    <div class="summary-icon">🌱</div>
+</section>
+
+<!-- SOIL MEASUREMENTS -->
+
+<section class="section-heading">
+    <div>
+        <span class="eyebrow">SOIL OVERVIEW</span>
+        <h2>Measurement Results</h2>
+        <p>Your manually entered soil values.</p>
+    </div>
+</section>
+
+<div class="result-grid">
+
+    <div class="result-card">
+        <span class="result-icon">🧪</span>
+        <span class="result-label">Soil pH</span>
+        <strong>{{ result.ph }}</strong>
+        <span class="status-pill">{{ result.ph_status }}</span>
+        <p>{{ result.ph_advice }}</p>
+    </div>
+
+    <div class="result-card">
+        <span class="result-icon">💧</span>
+        <span class="result-label">Moisture</span>
+        <strong>{{ result.moisture }}%</strong>
+        <span class="status-pill">{{ result.moisture_status }}</span>
+        <p>{{ result.moisture_advice }}</p>
+    </div>
+
+    <div class="result-card">
+        <span class="result-icon">🌾</span>
+        <span class="result-label">Current Crop</span>
+        <strong class="crop-name">{{ result.crop }}</strong>
+        <span class="result-muted">{{ result.soil_type }} soil</span>
+        <p>Recorded land area: {{ result.area }} acres</p>
+    </div>
+
+</div>
+
+<!-- NPK ANALYSIS -->
+
+<section class="section-heading">
+    <div>
+        <span class="eyebrow">NUTRIENT INSIGHTS</span>
+        <h2>NPK Analysis</h2>
+        <p>Review nutrient levels and general fertilizer options.</p>
+    </div>
+</section>
+
+<section class="panel nutrient-panel">
+
+    {% for nutrient in result.nutrients %}
+
+    <div class="nutrient-result">
+
+        <div class="nutrient-top">
+            <div>
+                <strong>{{ nutrient.name }}</strong>
+                <span class="nutrient-value">{{ nutrient.value }}</span>
+            </div>
+
+            <span class="status-pill">
+                {{ nutrient.status }}
+            </span>
+        </div>
+
+        <p>{{ nutrient.advice }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+<!-- CROP SUITABILITY -->
+
+<section class="section-heading">
+    <div>
+        <span class="eyebrow">CROP MATCHING</span>
+        <h2>Crop Suitability Suggestions</h2>
+        <p>Indicative matching based on pH and moisture only.</p>
+    </div>
+</section>
+
+<section class="panel crop-panel">
+
+    {% for crop in result.crops %}
+
+    <div class="crop-row">
+
+        <div class="crop-row-top">
+            <strong>{{ crop.crop }}</strong>
+            <span>{{ crop.percentage }}% match</span>
+        </div>
+
+        <div class="progress-track">
+            <div
+                class="progress-fill"
+                style="width: {{ crop.percentage }}%">
+            </div>
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+<!-- GEMINI AI RECOMMENDATIONS -->
+
+<section class="section-heading">
+    <div>
+        <span class="eyebrow">AI-POWERED GUIDANCE</span>
+        <h2>Gemini AI Recommendations</h2>
+        <p>Additional guidance based on the values you entered.</p>
+    </div>
+</section>
+
+<section class="panel ai-recommendation">
+
+    <div class="ai-title">
+
+        <span class="ai-icon">✦</span>
+
+        <div>
+            <h3>SoilSense AI Assistant</h3>
+            <small>AI-generated agricultural guidance</small>
+        </div>
+
+    </div>
+
+    <div class="ai-response">{{ result.ai_recommendation }}</div>
+
+</section>
+
+<!-- DISCLAIMER -->
+
+<div class="disclaimer">
+
+    <strong>Important:</strong>
+
+    These results are indicative and depend on manually entered values.
+    The nutrient thresholds and crop matching are demonstration rules,
+    not certified laboratory measurements. Confirm fertilizer selection
+    and quantities through a proper soil test and local agricultural expert.
+
+</div>
+
+<!-- ACTION BUTTONS -->
+
+<div class="result-actions">
+
+    <a
+        class="primary-button"
+        href="/download-report/{{ result.id }}">
+        Download PDF Report ↓
+    </a>
+
+    <a class="secondary-button" href="/">
+        New Soil Analysis
+    </a>
+
+    <a class="secondary-button" href="/history">
+        View History
+    </a>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <strong>SoilSense AI</strong>
+
+    <span>
+        Sensor-Free Soil Analysis • Smarter Farming Decisions
+    </span>
+
+</footer>
