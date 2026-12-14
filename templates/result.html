@@ -1,15 +1,23 @@
+{% set is_urdu = session.get('language', 'English') == 'Urdu' %}
+
+<div dir="{{ 'rtl' if is_urdu else 'ltr' }}" class="{{ 'urdu-page' if is_urdu else '' }}">
 
 <section class="page-heading">
-    <span class="eyebrow">SOIL REPORT #{{ result.id }}</span>
-    <h1>Your Soil Analysis</h1>
-    <p>Analysis completed on {{ result.date }}</p>
+    <span class="eyebrow">
+        {{ 'مٹی کی رپورٹ نمبر' if is_urdu else 'SOIL REPORT' }} #{{ result.id }}
+    </span>
+    <h1>{{ 'آپ کی مٹی کا تجزیہ' if is_urdu else 'Your Soil Analysis' }}</h1>
+    <p>
+        {{ 'تجزیہ مکمل ہونے کی تاریخ:' if is_urdu else 'Analysis completed on' }}
+        {{ result.date }}
+    </p>
 </section>
 
 <!-- AGRICULTURAL FARM IMAGE -->
 
 <img
     src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85"
-    alt="Green agricultural farmland"
+    alt="{{ 'سرسبز زرعی زمین' if is_urdu else 'Green agricultural farmland' }}"
     class="result-image"
 >
 
@@ -17,10 +25,27 @@
 
 <section class="result-summary">
     <div>
-        <span class="summary-label">OVERALL SOIL CONDITION</span>
-        <h2>{{ result.overall_status }}</h2>
-        <p>Your soil report is ready. Review the observations and recommendations below.</p>
+        <span class="summary-label">
+            {{ 'مٹی کی مجموعی حالت' if is_urdu else 'OVERALL SOIL CONDITION' }}
+        </span>
+
+        <h2>
+            {% if is_urdu %}
+                {{ {
+                    'Acidic Soil':'تیزابی مٹی',
+                    'Neutral Soil':'غیر جانبدار مٹی',
+                    'Alkaline Soil':'کھاری مٹی'
+                }.get(result.overall_status, result.overall_status) }}
+            {% else %}
+                {{ result.overall_status }}
+            {% endif %}
+        </h2>
+
+        <p>
+            {{ 'آپ کی مٹی کی رپورٹ تیار ہے۔ نیچے دی گئی معلومات اور تجاویز کا جائزہ لیں۔' if is_urdu else 'Your soil report is ready. Review the observations and recommendations below.' }}
+        </p>
     </div>
+
     <div class="summary-icon">🌱</div>
 </section>
 
@@ -28,9 +53,13 @@
 
 <section class="section-heading">
     <div>
-        <span class="eyebrow">SOIL OVERVIEW</span>
-        <h2>Measurement Results</h2>
-        <p>Your manually entered soil values.</p>
+        <span class="eyebrow">
+            {{ 'مٹی کا جائزہ' if is_urdu else 'SOIL OVERVIEW' }}
+        </span>
+        <h2>{{ 'پیمائش کے نتائج' if is_urdu else 'Measurement Results' }}</h2>
+        <p>
+            {{ 'آپ کی درج کردہ مٹی کی معلومات۔' if is_urdu else 'Your manually entered soil values.' }}
+        </p>
     </div>
 </section>
 
@@ -38,26 +67,83 @@
 
     <div class="result-card">
         <span class="result-icon">🧪</span>
-        <span class="result-label">Soil pH</span>
+        <span class="result-label">{{ 'مٹی کا pH' if is_urdu else 'Soil pH' }}</span>
+
         <strong>{{ result.ph }}</strong>
-        <span class="status-pill">{{ result.ph_status }}</span>
+
+        <span class="status-pill">
+            {% if is_urdu %}
+                {{ {
+                    'Acidic':'تیزابی',
+                    'Neutral':'غیر جانبدار',
+                    'Alkaline':'کھاری'
+                }.get(result.ph_status, result.ph_status) }}
+            {% else %}
+                {{ result.ph_status }}
+            {% endif %}
+        </span>
+
         <p>{{ result.ph_advice }}</p>
     </div>
 
     <div class="result-card">
         <span class="result-icon">💧</span>
-        <span class="result-label">Moisture</span>
+        <span class="result-label">{{ 'نمی' if is_urdu else 'Moisture' }}</span>
+
         <strong>{{ result.moisture }}%</strong>
-        <span class="status-pill">{{ result.moisture_status }}</span>
+
+        <span class="status-pill">
+            {% if is_urdu %}
+                {{ {
+                    'Low':'کم',
+                    'Moderate':'مناسب',
+                    'High':'زیادہ'
+                }.get(result.moisture_status, result.moisture_status) }}
+            {% else %}
+                {{ result.moisture_status }}
+            {% endif %}
+        </span>
+
         <p>{{ result.moisture_advice }}</p>
     </div>
 
     <div class="result-card">
         <span class="result-icon">🌾</span>
-        <span class="result-label">Current Crop</span>
-        <strong class="crop-name">{{ result.crop }}</strong>
-        <span class="result-muted">{{ result.soil_type }} soil</span>
-        <p>Recorded land area: {{ result.area }} acres</p>
+        <span class="result-label">{{ 'موجودہ فصل' if is_urdu else 'Current Crop' }}</span>
+
+        <strong class="crop-name">
+            {% if is_urdu %}
+                {{ {
+                    'Wheat':'گندم',
+                    'Rice':'چاول',
+                    'Cotton':'کپاس',
+                    'Maize':'مکئی',
+                    'Sugarcane':'گنا',
+                    'Potato':'آلو'
+                }.get(result.crop, result.crop) }}
+            {% else %}
+                {{ result.crop }}
+            {% endif %}
+        </strong>
+
+        <span class="result-muted">
+            {% if is_urdu %}
+                {{ {
+                    'Loamy':'میرا',
+                    'Clay':'چکنی',
+                    'Sand':'ریتلی',
+                    'Silty':'سلٹی'
+                }.get(result.soil_type, result.soil_type) }} {{ 'مٹی' }}
+            {% else %}
+                {{ result.soil_type }} soil
+            {% endif %}
+        </span>
+
+        <p>
+            {{ 'درج شدہ زمین کا رقبہ:' if is_urdu else 'Recorded land area:' }}
+            {{ result.area }}
+            {{ 'ایکڑ' if is_urdu else 'acres' }}
+        </p>
     </div>
 
 </div>
@@ -66,9 +152,15 @@
 
 <section class="section-heading">
     <div>
-        <span class="eyebrow">NUTRIENT INSIGHTS</span>
-        <h2>NPK Analysis</h2>
-        <p>Review nutrient levels and general fertilizer options.</p>
+        <span class="eyebrow">
+            {{ 'غذائی اجزاء کی معلومات' if is_urdu else 'NUTRIENT INSIGHTS' }}
+        </span>
+
+        <h2>{{ 'NPK تجزیہ' if is_urdu else 'NPK Analysis' }}</h2>
+
+        <p>
+            {{ 'غذائی اجزاء کی سطح اور عمومی کھاد کے متبادل دیکھیں۔' if is_urdu else 'Review nutrient levels and general fertilizer options.' }}
+        </p>
     </div>
 </section>
 
@@ -80,12 +172,36 @@
 
         <div class="nutrient-top">
             <div>
-                <strong>{{ nutrient.name }}</strong>
+                <strong>
+                    {% if is_urdu %}
+                        {{ {
+                            'Nitrogen':'نائٹروجن',
+                            'Phosphorus':'فاسفورس',
+                            'Potassium':'پوٹاشیم',
+                            'N':'نائٹروجن',
+                            'P':'فاسفورس',
+                            'K':'پوٹاشیم'
+                        }.get(nutrient.name, nutrient.name) }}
+                    {% else %}
+                        {{ nutrient.name }}
+                    {% endif %}
+                </strong>
+
                 <span class="nutrient-value">{{ nutrient.value }}</span>
             </div>
 
             <span class="status-pill">
-                {{ nutrient.status }}
+                {% if is_urdu %}
+                    {{ {
+                        'Low':'کم',
+                        'Moderate':'مناسب',
+                        'Normal':'معمول کے مطابق',
+                        'High':'زیادہ',
+                        'Deficient':'کمی'
+                    }.get(nutrient.status, nutrient.status) }}
+                {% else %}
+                    {{ nutrient.status }}
+                {% endif %}
             </span>
         </div>
 
@@ -101,9 +217,15 @@
 
 <section class="section-heading">
     <div>
-        <span class="eyebrow">CROP MATCHING</span>
-        <h2>Crop Suitability Suggestions</h2>
-        <p>Indicative matching based on pH and moisture only.</p>
+        <span class="eyebrow">
+            {{ 'فصل کا انتخاب' if is_urdu else 'CROP MATCHING' }}
+        </span>
+
+        <h2>{{ 'موزوں فصلوں کی تجاویز' if is_urdu else 'Crop Suitability Suggestions' }}</h2>
+
+        <p>
+            {{ 'صرف pH اور نمی کی بنیاد پر ابتدائی مطابقت۔' if is_urdu else 'Indicative matching based on pH and moisture only.' }}
+        </p>
     </div>
 </section>
 
@@ -114,8 +236,25 @@
     <div class="crop-row">
 
         <div class="crop-row-top">
-            <strong>{{ crop.crop }}</strong>
-            <span>{{ crop.percentage }}% match</span>
+            <strong>
+                {% if is_urdu %}
+                    {{ {
+                        'Wheat':'گندم',
+                        'Rice':'چاول',
+                        'Cotton':'کپاس',
+                        'Maize':'مکئی',
+                        'Sugarcane':'گنا',
+                        'Potato':'آلو'
+                    }.get(crop.crop, crop.crop) }}
+                {% else %}
+                    {{ crop.crop }}
+                {% endif %}
+            </strong>
+
+            <span>
+                {{ crop.percentage }}%
+                {{ 'مطابقت' if is_urdu else 'match' }}
+            </span>
         </div>
 
         <div class="progress-track">
@@ -135,9 +274,15 @@
 
 <section class="section-heading">
     <div>
-        <span class="eyebrow">AI-POWERED GUIDANCE</span>
-        <h2>Gemini AI Recommendations</h2>
-        <p>Additional guidance based on the values you entered.</p>
+        <span class="eyebrow">
+            {{ 'مصنوعی ذہانت کی رہنمائی' if is_urdu else 'AI-POWERED GUIDANCE' }}
+        </span>
+
+        <h2>{{ 'Gemini AI کی تجاویز' if is_urdu else 'Gemini AI Recommendations' }}</h2>
+
+        <p>
+            {{ 'آپ کی درج کردہ معلومات کی بنیاد پر اضافی رہنمائی۔' if is_urdu else 'Additional guidance based on the values you entered.' }}
+        </p>
     </div>
 </section>
 
@@ -149,7 +294,10 @@
 
         <div>
             <h3>SoilSense AI Assistant</h3>
-            <small>AI-generated agricultural guidance</small>
+
+            <small>
+                {{ 'مصنوعی ذہانت کی تیار کردہ زرعی رہنمائی' if is_urdu else 'AI-generated agricultural guidance' }}
+            </small>
         </div>
 
     </div>
@@ -162,12 +310,19 @@
 
 <div class="disclaimer">
 
-    <strong>Important:</strong>
+    <strong>{{ 'اہم اطلاع:' if is_urdu else 'Important:' }}</strong>
 
-    These results are indicative and depend on manually entered values.
-    The nutrient thresholds and crop matching are demonstration rules,
-    not certified laboratory measurements. Confirm fertilizer selection
-    and quantities through a proper soil test and local agricultural expert.
+    {% if is_urdu %}
+        یہ نتائج دستی طور پر درج کردہ معلومات پر مبنی ابتدائی اندازے ہیں۔
+        غذائی اجزاء کی حدود اور فصلوں کی مطابقت کے اصول صرف نمائشی مقاصد کے لیے ہیں،
+        یہ مستند لیبارٹری نتائج نہیں ہیں۔ کھاد کے انتخاب اور مقدار کی تصدیق
+        باقاعدہ مٹی کے ٹیسٹ اور مقامی زرعی ماہر سے ضرور کروائیں۔
+    {% else %}
+        These results are indicative and depend on manually entered values.
+        The nutrient thresholds and crop matching are demonstration rules,
+        not certified laboratory measurements. Confirm fertilizer selection
+        and quantities through a proper soil test and local agricultural expert.
+    {% endif %}
 
 </div>
 
@@ -178,15 +333,15 @@
     <a
         class="primary-button"
         href="/download-report/{{ result.id }}">
-        Download PDF Report ↓
+        {{ 'PDF رپورٹ ڈاؤن لوڈ کریں' if is_urdu else 'Download PDF Report' }} ↓
     </a>
 
     <a class="secondary-button" href="/">
-        New Soil Analysis
+        {{ 'نیا مٹی کا تجزیہ' if is_urdu else 'New Soil Analysis' }}
     </a>
 
     <a class="secondary-button" href="/history">
-        View History
+        {{ 'تاریخچہ دیکھیں' if is_urdu else 'View History' }}
     </a>
 
 </div>
@@ -198,7 +353,9 @@
     <strong>SoilSense AI</strong>
 
     <span>
-        Sensor-Free Soil Analysis • Smarter Farming Decisions
+        {{ 'بغیر سینسر کے مٹی کا تجزیہ • بہتر زرعی فیصلے' if is_urdu else 'Sensor-Free Soil Analysis • Smarter Farming Decisions' }}
     </span>
 
 </footer>
+
+</div>
